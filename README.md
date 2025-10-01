@@ -428,6 +428,27 @@ class Category extends Model
 }
 ```
 
+### Customizing Data Display in Tree Widgets
+
+For advanced use cases, you may want to limit or customize the data displayed in your tree widget—for example, showing only items matching specific criteria or related to a parent resource.
+
+You can achieve this by overriding the getTreeQuery method in your widget, allowing full control over the Eloquent query used to fetch records.
+
+```php
+use App\Models\Menuitem;
+
+class MenuItemsTree extends Tree
+{
+   public ?Model $record = null;
+   
+   protected function getTreeQuery(): \Illuminate\Database\Eloquent\Builder
+   {
+     return MenuItem::query()
+         ->where('menu_id', $this->record?->id); // Filter by the current menu ID
+   }
+}
+```
+
 ### Node State Management
 
 **Performance optimization for large trees:**
